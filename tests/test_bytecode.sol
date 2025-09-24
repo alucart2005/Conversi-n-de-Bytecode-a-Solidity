@@ -1,6 +1,6 @@
 pragma solidity ^0.8.0;
 
-import "./bytecode_to_solidity.sol";
+import "../src/bytecode_to_solidity.sol";
 
 contract TestBytecodeConversion {
     function testCalculate() public returns (uint256) {
