@@ -1,8 +1,6 @@
-## Mis primero pasos en Solididy 😁
-
 # Conversión de Bytecode a Solidity
 
-Este proyecto demuestra la conversión de bytecode EVM a código Solidity equivalente, con soporte para entrada de bytecode personalizada.
+Este proyecto demuestra la conversión de bytecode EVM a código Solidity equivalente, con soporte para entrada de bytecode personalizada. Incluye una interfaz web moderna para facilitar la conversión interactiva.
 
 ## Descripción
 
@@ -14,9 +12,19 @@ El bytecode `600a600a01` es una secuencia de opcodes EVM que realiza la operaci�
 
 Resultado: 10 + 10 = 20 (0x14 en hexadecimal).
 
+## Estructura del Proyecto
+
+El proyecto está organizado de la siguiente manera:
+
+- `src/`: Contiene el código fuente principal en Solidity.
+- `tests/`: Archivos de pruebas.
+- `docs/`: Documentación, incluyendo este README.
+- `tools/`: Herramientas necesarias, como el compilador solc.
+- `web/`: Interfaz web para conversión interactiva.
+
 ## Código Solidity
 
-El contrato en [`bytecode_to_solidity.sol`](bytecode_to_solidity.sol) incluye funciones para calcular con valores fijos y con entrada personalizada:
+El contrato en [`src/bytecode_to_solidity.sol`](src/bytecode_to_solidity.sol) incluye funciones para calcular con valores fijos y con entrada personalizada:
 
 ```solidity
 pragma solidity ^0.8.0;
@@ -38,9 +46,9 @@ contract BytecodeConversion {
 
 ## UI/UX
 
-La interfaz de usuario en [`index.html`](index.html) permite ingresar bytecode hexadecimal y obtener el desensamblado y conversión a Solidity para secuencias simples.
+La interfaz de usuario en [`web/index.html`](web/index.html) es una aplicación web moderna con una paleta de colores personalizada (--dark-slate-gray, --vanilla, --hunyadi-yellow, --auburn, --chocolate-cosmos) que permite ingresar bytecode hexadecimal y obtener el desensamblado y conversión a Solidity para secuencias simples.
 
-- Abre `index.html` en un navegador.
+- Abre `web/index.html` en un navegador.
 - Ingresa el bytecode (ej: `600a600a01`).
 - Haz clic en "Convertir" para ver el resultado.
 
@@ -52,7 +60,7 @@ La interfaz de usuario en [`index.html`](index.html) permite ingresar bytecode h
 
 ## Test
 
-El archivo [`test_bytecode.sol`](test_bytecode.sol) contiene contratos de prueba que verifican las funciones `calculate()` y `calculateWithInput(a, b)` del contrato principal, incluyendo casos con valores personalizados.
+El archivo [`tests/test_bytecode.sol`](tests/test_bytecode.sol) contiene contratos de prueba que verifican las funciones `calculate()` y `calculateWithInput(a, b)` del contrato principal, incluyendo casos con valores personalizados.
 
 ## Uso
 
@@ -64,7 +72,7 @@ El archivo [`test_bytecode.sol`](test_bytecode.sol) contiene contratos de prueba
 
 ### Con la UI:
 
-1. Abrir `index.html` en un navegador.
+1. Abrir `web/index.html` en un navegador.
 2. Ingresar bytecode y convertir.
 
 ## Ejemplos

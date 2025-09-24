@@ -4,13 +4,116 @@
     <meta charset="UTF-8">
     <title>Conversor de Bytecode a Solidity</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
-        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        h1 { color: #333; }
-        input, button { margin: 10px 0; padding: 10px; width: 100%; box-sizing: border-box; }
-        button { background-color: #4CAF50; color: white; border: none; cursor: pointer; }
-        button:hover { background-color: #45a049; }
-        #output { margin-top: 20px; padding: 10px; background-color: #f9f9f9; border: 1px solid #ddd; white-space: pre-wrap; }
+        :root {
+            --dark-slate-gray: #335c67ff;
+            --vanilla: #fff3b0ff;
+            --hunyadi-yellow: #e09f3eff;
+            --auburn: #9e2a2bff;
+            --chocolate-cosmos: #540b0eff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--dark-slate-gray), var(--chocolate-cosmos));
+            color: var(--vanilla);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--vanilla);
+        }
+
+        h1 {
+            color: var(--chocolate-cosmos);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        p {
+            color: var(--dark-slate-gray);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        input {
+            margin: 15px 0;
+            padding: 15px;
+            width: 100%;
+            box-sizing: border-box;
+            border: 2px solid var(--dark-slate-gray);
+            border-radius: 8px;
+            font-size: 1em;
+            background: var(--vanilla);
+            color: var(--chocolate-cosmos);
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--hunyadi-yellow);
+            box-shadow: 0 0 5px var(--hunyadi-yellow);
+        }
+
+        button {
+            margin: 20px 0;
+            padding: 15px;
+            width: 100%;
+            box-sizing: border-box;
+            background: linear-gradient(45deg, var(--hunyadi-yellow), var(--auburn));
+            color: var(--vanilla);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, var(--auburn), var(--chocolate-cosmos));
+        }
+
+        #output {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--vanilla), #f0e68c);
+            border: 2px solid var(--dark-slate-gray);
+            border-radius: 10px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            color: var(--chocolate-cosmos);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+        }
     </style>
 </head>
 <body>
