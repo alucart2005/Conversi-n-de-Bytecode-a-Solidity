@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversor de Bytecode a Solidity</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        input, button { margin: 10px 0; padding: 10px; width: 100%; box-sizing: border-box; }
+        button { background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        #output { margin-top: 20px; padding: 10px; background-color: #f9f9f9; border: 1px solid #ddd; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Conversor de Bytecode EVM a Solidity</h1>
+        <p>Ingresa el bytecode en hexadecimal (ej: 600a600a01):</p>
+        <input type="text" id="bytecodeInput" placeholder="600a600a01">
+        <button onclick="convert()">Convertir</button>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        const opcodes = {
+            0x60: 'PUSH1',
+            0x01: 'ADD',
+            // Agregar más opcodes según sea necesario
+        };
+
+        function convert() {
+            const hex = document.getElementById('bytecodeInput').value.trim();
+            if (!hex || !/^[0-9a-fA-F]+$/.test(hex) || hex.length % 2 !== 0) {
+                document.getElementById('output').textContent = 'Error: Ingresa un bytecode hexadecimal válido (longitud par).';
+                return;
+            }
+            const bytes = hex.match(/.{1,2}/g).map(h => parseInt(h, 16));
+            let instructions = [];
+            let i = 0;
+            while (i < bytes.length) {
+                const opcode = bytes[i];
+                if (opcode === 0x60) { // PUSH1
+                    if (i + 1 < bytes.length) {
+                        const value = bytes[i + 1];
+                        instructions.push(`PUSH1 0x${value.toString(16).padStart(2, '0')} (${value})`);
+                        i += 2;
+                    } else {
+                        instructions.push('Error: PUSH1 sin valor');
+                        break;
+                    }
+                } else if (opcode === 0x01) {
+                    instructions.push('ADD');
+                    i += 1;
+                } else {
+                    instructions.push(`UNKNOWN 0x${opcode.toString(16).padStart(2, '0')}`);
+                    i += 1;
+                }
+            }
+            let output = 'Desensamblado:\n' + instructions.join('\n');
+
+            // Conversión simple a Solidity
+            if (instructions.length === 3 &&
+                instructions[0].startsWith('PUSH1') &&
+                instructions[1].startsWith('PUSH1') &&
+                instructions[2] === 'ADD') {
+                const v1 = parseInt(instructions[0].match(/0x([0-9a-f]+)/)[1], 16);
+                const v2 = parseInt(instructions[1].match(/0x([0-9a-f]+)/)[1], 16);
+                output += '\n\nCódigo Solidity equivalente:\npragma solidity ^0.8.0;\n\ncontract Conversion {\n    function calculate() public pure returns (uint256) {\n        return ' + v1 + ' + ' + v2 + ';\n    }\n}';
+            } else {
+                output += '\n\nConversión a Solidity no soportada para esta secuencia.';
+            }
+
+            document.getElementById('output').textContent = output;
+        }
+    </script>
+</body>
+</html>
