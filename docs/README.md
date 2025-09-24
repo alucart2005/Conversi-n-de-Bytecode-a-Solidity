@@ -46,11 +46,15 @@ contract BytecodeConversion {
 
 ## UI/UX
 
-La interfaz de usuario en [`web/index.html`](web/index.html) es una aplicación web moderna con una paleta de colores personalizada (--dark-slate-gray, --vanilla, --hunyadi-yellow, --auburn, --chocolate-cosmos) que permite ingresar bytecode hexadecimal y obtener el desensamblado y conversión a Solidity para secuencias simples.
+La interfaz de usuario en [`web/index.html`](web/index.html) es una aplicación web moderna con una paleta de colores personalizada (--dark-slate-gray, --vanilla, --hunyadi-yellow, --auburn, --chocolate-cosmos) que permite ingresar bytecode hexadecimal y obtener el desensamblado completo.
 
 - Abre `web/index.html` en un navegador.
-- Ingresa el bytecode (ej: `600a600a01`).
+- Ingresa el bytecode (ej: `600a600a01` o secuencias más largas como `600a620000046200000862000007805092`).
 - Haz clic en "Convertir" para ver el resultado.
+
+### Limitaciones de la Conversión
+
+La conversión a Solidity sigue siendo básica y solo funciona para casos simples como PUSH1 PUSH1 ADD. Para secuencias más complejas, muestra el desensamblado completo sin generar código Solidity equivalente.
 
 ## Verificación
 
